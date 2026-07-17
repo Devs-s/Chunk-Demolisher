@@ -1,0 +1,18 @@
+{
+  "itemGroup.chunkdemolisher": "Chunk-Demolisher",
+  "screen.chunkdemolisher.dashboard": "Chunk-Demolisher Dashboard",
+  "screen.chunkdemolisher.chunk_selection": "Select Mining Region",
+  "screen.chunkdemolisher.storage_config": "Storage Rooms",
+  "screen.chunkdemolisher.tool_config": "Tool Rooms",
+  "screen.chunkdemolisher.safety_config": "Safety Settings",
+  "screen.chunkdemolisher.statistics": "Statistics",
+  "command.chunkdemolisher.no_job": "No active mining job. Use /miner select first.",
+  "command.chunkdemolisher.started": "Mining job started.",
+  "command.chunkdemolisher.stopped": "Mining job stopped.",
+  "command.chunkdemolisher.paused": "Mining job paused.",
+  "command.chunkdemolisher.resumed": "Mining job resumed.",
+  "message.chunkdemolisher.low_durability": "Chunk-Demolisher: pickaxe durability low, searching for replacement...",
+  "message.chunkdemolisher.no_tools": "Chunk-Demolisher: no replacement pickaxes found! Mining halted.",
+  "message.chunkdemolisher.lava_detected": "Chunk-Demolisher: lava hazard detected, rerouting.",
+  "message.chunkdemolisher.storage_full": "Chunk-Demolisher: all registered storage is full, pausing until space is available."
+}

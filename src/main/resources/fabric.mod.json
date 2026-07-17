@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "chunkdemolisher",
+  "version": "${version}",
+  "name": "Chunk-Demolisher",
+  "description": "An advanced autonomous mining assistant that excavates player-selected regions safely and efficiently.",
+  "authors": ["You"],
+  "contact": {
+    "homepage": "https://example.com"
+  },
+  "license": "MIT",
+  "icon": "assets/chunkdemolisher/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.chunkdemolisher.mod.ChunkDemolisherMod"],
+    "client": ["com.chunkdemolisher.mod.ChunkDemolisherModClient"]
+  },
+  "mixins": [],
+  "depends": {
+    "fabricloader": ">=0.16.10",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
