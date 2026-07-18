@@ -133,7 +133,7 @@ public final class MinerCommand {
         // doesn't immediately try to eat 12 chunks' worth of world.
         int halfWidth = 24; // 1.5 chunks each direction -> 3 chunks wide.
         RegionBounds region = new RegionBounds(
-                origin.add(-halfWidth, -(origin.getY() - player.getWorld().getBottomY()) + 1, -halfWidth),
+                origin.add(-halfWidth, -(origin.getY() - ((net.minecraft.server.world.ServerWorld) player.getWorld()).getBottomY()) + 1, -halfWidth),
                 origin.add(halfWidth, 0, halfWidth));
 
         int maxChunks = ModConfig.get().maxChunksPerJob;
@@ -143,7 +143,7 @@ public final class MinerCommand {
         }
 
         MiningJob job = new MiningJob(UUID.randomUUID(), player.getUuid(),
-                player.getWorld().getRegistryKey().getValue().toString(),
+                ((net.minecraft.server.world.ServerWorld) player.getWorld()).getRegistryKey().getValue().toString(),
                 region, pattern, ModConfig.get().defaultSafety.copy(), origin);
 
         MiningJobManager.get().setActiveJob(player.getUuid(), job);

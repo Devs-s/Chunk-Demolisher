@@ -51,7 +51,7 @@ public final class MinerServerNetworkHandlers {
         if (jobOpt.isEmpty()) {
             data = new MinerPayloads.DashboardDataPayload("NO_JOB", "-", 0, 0, 0, 0,
                     player.getBlockPos().getX(), player.getBlockPos().getY(), player.getBlockPos().getZ(),
-                    0, player.getWorld().getRegistryKey().getValue().toString(), 0, 0, "");
+                    0, ((net.minecraft.server.world.ServerWorld) player.getWorld()).getRegistryKey().getValue().toString(), 0, 0, "");
         } else {
             MiningJob job = jobOpt.get();
             ChunkPos chunk = new ChunkPos(player.getBlockPos());
@@ -148,7 +148,7 @@ public final class MinerServerNetworkHandlers {
         }
 
         MiningJob job = new MiningJob(UUID.randomUUID(), player.getUuid(),
-                player.getWorld().getRegistryKey().getValue().toString(), region, pattern,
+                ((net.minecraft.server.world.ServerWorld) player.getWorld()).getRegistryKey().getValue().toString(), region, pattern,
                 ModConfig.get().defaultSafety.copy(), player.getBlockPos());
         MiningJobManager.get().setActiveJob(player.getUuid(), job);
         JobPersistence.save(job);

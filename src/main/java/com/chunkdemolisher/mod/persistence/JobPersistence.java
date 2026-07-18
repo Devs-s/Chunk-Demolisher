@@ -49,7 +49,7 @@ public final class JobPersistence {
             Path file = jobFile(job.getOwnerId(), job.getJobId());
             Files.createDirectories(file.getParent());
             NbtCompound root = toNbt(job);
-            NbtIo.write(root, file.toFile());
+            NbtIo.write(root, file);
             MinerLog.info("JobPersistence: saved job {} for player {}", job.getJobId(), job.getOwnerId());
         } catch (IOException e) {
             MinerLog.error("JobPersistence: failed to save job {}: {}", job.getJobId(), e.getMessage());
@@ -152,28 +152,29 @@ public final class JobPersistence {
     }
 
     private static MiningJob fromNbt(NbtCompound root) {
-        UUID jobId = root.getUuid("jobId").orElseThrow();
-        UUID ownerId = root.getUuid("ownerId").orElseThrow();
-        String dimension = root.getString("dimension").orElse("minecraft:overworld");
-        MiningPattern pattern = MiningPattern.valueOf(root.getString("pattern").orElse(MiningPattern.LAYER_BY_LAYER.name()));
+        UUID jobId = root.getUuid("jobId");
+        UUID ownerId = root.getUuid("ownerId");
+        String dimension = root.getString("dimension");
+        MiningPattern pattern = MiningPattern.valueOf(root.getString("pattern"));
 
-        NbtCompound regionTag = root.getCompoundOrEmpty("region");
+        NbtCompound regionTag = root.getCompound("region");
         RegionBounds region = new RegionBounds(
-                new BlockPos(regionTag.getInt("minX").orElse(0), regionTag.getInt("minY").orElse(0), regionTag.getInt("minZ").orElse(0)),
-                new BlockPos(regionTag.getInt("maxX").orElse(0), regionTag.getInt("maxY").orElse(0), regionTag.getInt("maxZ").orElse(0)));
+                new BlockPos(regionTag.getInt("minX"), regionTag.getInt("minY"), regionTag.getInt("minZ")),
+                new BlockPos(regionTag.getInt("maxX"), regionTag.getInt("maxY"), regionTag.getInt("maxZ")));
 
-        NbtCompound originTag = root.getCompoundOrEmpty("origin");
-        BlockPos origin = new BlockPos(originTag.getInt("x").orElse(0), originTag.getInt("y").orElse(64), originTag.getInt("z").orElse(0));
+        NbtCompound originTag = root.getCompound("origin");
+        BlockPos origin = new BlockPos(originTag.getInt("x"), originTag.getInt("y"), originTag.getInt("z"));
 
         SafetySettings safety = new SafetySettings();
         if (root.contains("safety")) {
-            NbtCompound safetyTag = root.getCompoundOrEmpty("safety");
+            NbtCompound safetyTag = root.getCompound("safety");
             com.google.gson.JsonObject json = new com.google.gson.JsonObject();
             for (String key : safetyTag.getKeys()) {
-                safetyTag.getBoolean(key).ifPresent(b -> json.addProperty(key, b));
-                safetyTag.getInt(key).ifPresent(i -> {
-                    if (!json.has(key)) json.addProperty(key, i);
-                });
+                if (safetyTag.contains(key, 1)) {
+                    json.addProperty(key, safetyTag.getBoolean(key));
+                } else if (safetyTag.contains(key, 3)) {
+                    json.addProperty(key, safetyTag.getInt(key));
+                }
             }
             safety = SafetySettings.fromJson(json);
         }
@@ -181,24 +182,28 @@ public final class JobPersistence {
         MiningJob job = new MiningJob(jobId, ownerId, dimension, region, pattern, safety, origin);
 
         if (root.contains("lastCompleted")) {
-            NbtCompound lastTag = root.getCompoundOrEmpty("lastCompleted");
-            job.markCompleted(new BlockPos(lastTag.getInt("x").orElse(0), lastTag.getInt("y").orElse(0), lastTag.getInt("z").orElse(0)));
+            NbtCompound lastTag = root.getCompound("lastCompleted");
+            job.markCompleted(new BlockPos(lastTag.getInt("x"), lastTag.getInt("y"), lastTag.getInt("z")));
         }
 
-        job.setStatus(JobStatus.valueOf(root.getString("status").orElse(JobStatus.CONFIGURED.name())));
+        job.setStatus(JobStatus.valueOf(root.getString("status")));
 
-        NbtList storageRoomsTag = root.getListOrEmpty("storageRooms");
-        for (int i = 0; i < storageRoomsTag.size(); i++) {
-            job.getStorageManager().registerRoom(StorageRoom.fromNbt(storageRoomsTag.getCompoundOrEmpty(i)));
+        NbtList storageRoomsTag = root.getList("storageRooms", 10);
+        if (storageRoomsTag != null) {
+            for (int i = 0; i < storageRoomsTag.size(); i++) {
+                job.getStorageManager().registerRoom(StorageRoom.fromNbt(storageRoomsTag.getCompound(i)));
+            }
         }
 
         if (root.contains("toolRoomName")) {
-            job.getToolManager().setToolRoomName(root.getString("toolRoomName").orElse(null));
+            String toolRoomName = root.getString("toolRoomName");
+            if (toolRoomName != null && !toolRoomName.isEmpty()) {
+                job.getToolManager().setToolRoomName(toolRoomName);
+            }
         }
 
         if (root.contains("statistics")) {
-            StatisticsTracker loadedStats = StatisticsTracker.fromNbt(root.getCompoundOrEmpty("statistics"));
-            // Copy accumulated values into the job's tracker (constructor already made a fresh one).
+            StatisticsTracker loadedStats = StatisticsTracker.fromNbt(root.getCompound("statistics"));
             copyStats(loadedStats, job.getStatistics());
         }
 

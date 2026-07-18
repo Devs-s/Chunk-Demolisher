@@ -73,11 +73,11 @@ public class StatisticsTracker {
     public static StatisticsTracker fromNbt(NbtCompound tag) {
         StatisticsTracker tracker = new StatisticsTracker();
         if (tag.contains("session")) {
-            SessionStats s = SessionStats.fromNbt(tag.getCompoundOrEmpty("session"));
+            SessionStats s = SessionStats.fromNbt(tag.getCompound("session"));
             copyInto(tracker.session, s);
         }
         if (tag.contains("lifetime")) {
-            SessionStats l = SessionStats.fromNbt(tag.getCompoundOrEmpty("lifetime"));
+            SessionStats l = SessionStats.fromNbt(tag.getCompound("lifetime"));
             copyInto(tracker.lifetime, l);
         }
         return tracker;

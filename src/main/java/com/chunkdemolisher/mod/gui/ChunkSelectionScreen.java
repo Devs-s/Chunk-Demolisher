@@ -157,7 +157,11 @@ public class ChunkSelectionScreen extends Screen {
                 int color = selected ? 0xAA33AA55 : 0x33FFFFFF;
                 context.fill(cellLeft, cellTop, cellLeft + CELL_SIZE - 1, cellTop + CELL_SIZE - 1, color);
                 if (isCenter) {
-                    context.drawBorder(cellLeft, cellTop, CELL_SIZE - 1, CELL_SIZE - 1, 0xFFFFAA00);
+                    // Draw border manually using horizontal and vertical lines
+                    context.drawHorizontalLine(cellLeft, cellLeft + CELL_SIZE - 1, cellTop, 0xFFFFAA00);
+                    context.drawHorizontalLine(cellLeft, cellLeft + CELL_SIZE - 1, cellTop + CELL_SIZE - 1, 0xFFFFAA00);
+                    context.drawVerticalLine(cellLeft, cellTop, cellTop + CELL_SIZE - 1, 0xFFFFAA00);
+                    context.drawVerticalLine(cellLeft + CELL_SIZE - 1, cellTop, cellTop + CELL_SIZE - 1, 0xFFFFAA00);
                 }
             }
         }

@@ -66,7 +66,7 @@ public class HazardScanner {
         scanForSuffocationRisk(world, target, hazards);
 
         if (hazards.isEmpty()) {
-            return HazardScanResult.safe();
+            return HazardScanResult.safeResult();
         }
         return HazardScanResult.unsafe(hazards, retreat);
     }

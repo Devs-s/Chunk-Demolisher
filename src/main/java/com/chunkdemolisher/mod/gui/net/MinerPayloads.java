@@ -83,7 +83,7 @@ public final class MinerPayloads {
     public record JobActionPayload(String action) implements CustomPayload {
         public static final Id<JobActionPayload> ID = new Id<>(Identifier.of("chunkdemolisher", "job_action"));
         public static final PacketCodec<PacketByteBuf, JobActionPayload> CODEC = PacketCodec.tuple(
-                PacketCodec.of((v, buf) -> buf.writeString(v), PacketByteBuf::readString), JobActionPayload::action,
+                PacketCodec.of((v, buf) -> buf.writeString(v), buf -> buf.readString()), JobActionPayload::action,
                 JobActionPayload::new
         );
 
@@ -104,7 +104,7 @@ public final class MinerPayloads {
                 PacketCodec.of((v, buf) -> buf.writeInt(v), PacketByteBuf::readInt), CreateJobPayload::maxChunkZ,
                 PacketCodec.of((v, buf) -> buf.writeInt(v), PacketByteBuf::readInt), CreateJobPayload::minY,
                 PacketCodec.of((v, buf) -> buf.writeInt(v), PacketByteBuf::readInt), CreateJobPayload::maxY,
-                PacketCodec.of((v, buf) -> buf.writeString(v), PacketByteBuf::readString), CreateJobPayload::pattern,
+                PacketCodec.of((v, buf) -> buf.writeString(v), buf -> buf.readString()), CreateJobPayload::pattern,
                 CreateJobPayload::new
         );
 
@@ -118,8 +118,8 @@ public final class MinerPayloads {
     public record RegisterContainerPayload(String roomName, BlockPos pos) implements CustomPayload {
         public static final Id<RegisterContainerPayload> ID = new Id<>(Identifier.of("chunkdemolisher", "register_container"));
         public static final PacketCodec<PacketByteBuf, RegisterContainerPayload> CODEC = PacketCodec.tuple(
-                PacketCodec.of((v, buf) -> buf.writeString(v), PacketByteBuf::readString), RegisterContainerPayload::roomName,
-                PacketCodec.of((v, buf) -> buf.writeBlockPos(v), PacketByteBuf::readBlockPos), RegisterContainerPayload::pos,
+                PacketCodec.of((v, buf) -> buf.writeString(v), buf -> buf.readString()), RegisterContainerPayload::roomName,
+                PacketCodec.of((v, buf) -> buf.writeBlockPos(v), buf -> buf.readBlockPos()), RegisterContainerPayload::pos,
                 RegisterContainerPayload::new
         );
 
@@ -145,8 +145,8 @@ public final class MinerPayloads {
     public record RoomListDataPayload(String roomNamesCsv, String currentToolRoomName) implements CustomPayload {
         public static final Id<RoomListDataPayload> ID = new Id<>(Identifier.of("chunkdemolisher", "room_list_data"));
         public static final PacketCodec<PacketByteBuf, RoomListDataPayload> CODEC = PacketCodec.tuple(
-                PacketCodec.of((v, buf) -> buf.writeString(v), PacketByteBuf::readString), RoomListDataPayload::roomNamesCsv,
-                PacketCodec.of((v, buf) -> buf.writeString(v), PacketByteBuf::readString), RoomListDataPayload::currentToolRoomName,
+                PacketCodec.of((v, buf) -> buf.writeString(v), buf -> buf.readString()), RoomListDataPayload::roomNamesCsv,
+                PacketCodec.of((v, buf) -> buf.writeString(v), buf -> buf.readString()), RoomListDataPayload::currentToolRoomName,
                 RoomListDataPayload::new
         );
 
@@ -160,7 +160,7 @@ public final class MinerPayloads {
     public record SetToolRoomPayload(String roomName) implements CustomPayload {
         public static final Id<SetToolRoomPayload> ID = new Id<>(Identifier.of("chunkdemolisher", "set_tool_room"));
         public static final PacketCodec<PacketByteBuf, SetToolRoomPayload> CODEC = PacketCodec.tuple(
-                PacketCodec.of((v, buf) -> buf.writeString(v), PacketByteBuf::readString), SetToolRoomPayload::roomName,
+                PacketCodec.of((v, buf) -> buf.writeString(v), buf -> buf.readString()), SetToolRoomPayload::roomName,
                 SetToolRoomPayload::new
         );
 
@@ -186,8 +186,8 @@ public final class MinerPayloads {
     public record RoomPickaxesDataPayload(String roomName, String pickaxeSummary) implements CustomPayload {
         public static final Id<RoomPickaxesDataPayload> ID = new Id<>(Identifier.of("chunkdemolisher", "room_pickaxes_data"));
         public static final PacketCodec<PacketByteBuf, RoomPickaxesDataPayload> CODEC = PacketCodec.tuple(
-                PacketCodec.of((v, buf) -> buf.writeString(v), PacketByteBuf::readString), RoomPickaxesDataPayload::roomName,
-                PacketCodec.of((v, buf) -> buf.writeString(v), PacketByteBuf::readString), RoomPickaxesDataPayload::pickaxeSummary,
+                PacketCodec.of((v, buf) -> buf.writeString(v), buf -> buf.readString()), RoomPickaxesDataPayload::roomName,
+                PacketCodec.of((v, buf) -> buf.writeString(v), buf -> buf.readString()), RoomPickaxesDataPayload::pickaxeSummary,
                 RoomPickaxesDataPayload::new
         );
 
@@ -201,8 +201,8 @@ public final class MinerPayloads {
     public record UpdateSafetyPayload(String key, String value) implements CustomPayload {
         public static final Id<UpdateSafetyPayload> ID = new Id<>(Identifier.of("chunkdemolisher", "update_safety"));
         public static final PacketCodec<PacketByteBuf, UpdateSafetyPayload> CODEC = PacketCodec.tuple(
-                PacketCodec.of((v, buf) -> buf.writeString(v), PacketByteBuf::readString), UpdateSafetyPayload::key,
-                PacketCodec.of((v, buf) -> buf.writeString(v), PacketByteBuf::readString), UpdateSafetyPayload::value,
+                PacketCodec.of((v, buf) -> buf.writeString(v), buf -> buf.readString()), UpdateSafetyPayload::key,
+                PacketCodec.of((v, buf) -> buf.writeString(v), buf -> buf.readString()), UpdateSafetyPayload::value,
                 UpdateSafetyPayload::new
         );
 

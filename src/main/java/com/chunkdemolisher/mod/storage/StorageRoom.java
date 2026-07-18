@@ -68,15 +68,17 @@ public class StorageRoom {
 
     public static StorageRoom fromNbt(NbtCompound tag) {
         StorageRoom room = new StorageRoom(
-                tag.getString("name").orElse("Unnamed"),
-                tag.getString("dimension").orElse("minecraft:overworld"));
-        NbtList list = tag.getListOrEmpty("containers");
-        for (int i = 0; i < list.size(); i++) {
-            NbtCompound posTag = list.getCompoundOrEmpty(i);
-            room.addContainer(new BlockPos(
-                    posTag.getInt("x").orElse(0),
-                    posTag.getInt("y").orElse(0),
-                    posTag.getInt("z").orElse(0)));
+                tag.getString("name"),
+                tag.getString("dimension"));
+        NbtList list = tag.getList("containers", 10);
+        if (list != null) {
+            for (int i = 0; i < list.size(); i++) {
+                NbtCompound posTag = list.getCompound(i);
+                room.addContainer(new BlockPos(
+                        posTag.getInt("x"),
+                        posTag.getInt("y"),
+                        posTag.getInt("z")));
+            }
         }
         return room;
     }

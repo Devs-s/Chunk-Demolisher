@@ -6,20 +6,23 @@ import java.util.List;
 
 /**
  * Outcome of a {@link HazardScanner} scan around a candidate block to mine.
- *
- * @param safe            true if no blocking hazard was found
- * @param hazards         list of specific hazards detected, empty if safe
- * @param recommendRetreat true if the AI should abandon the current position entirely and
- *                         retreat to the last known-safe position rather than merely skipping
- *                         this one block
  */
-public record HazardScanResult(boolean safe, List<Hazard> hazards, boolean recommendRetreat) {
+public final class HazardScanResult {
+    public final boolean safe;
+    public final java.util.List<Hazard> hazards;
+    public final boolean recommendRetreat;
 
-    public static HazardScanResult safe() {
-        return new HazardScanResult(true, List.of(), false);
+    public HazardScanResult(boolean safe, java.util.List<Hazard> hazards, boolean recommendRetreat) {
+        this.safe = safe;
+        this.hazards = hazards;
+        this.recommendRetreat = recommendRetreat;
     }
 
-    public static HazardScanResult unsafe(List<Hazard> hazards, boolean recommendRetreat) {
+    public static HazardScanResult safeResult() {
+        return new HazardScanResult(true, java.util.List.of(), false);
+    }
+
+    public static HazardScanResult unsafe(java.util.List<Hazard> hazards, boolean recommendRetreat) {
         return new HazardScanResult(false, hazards, recommendRetreat);
     }
 

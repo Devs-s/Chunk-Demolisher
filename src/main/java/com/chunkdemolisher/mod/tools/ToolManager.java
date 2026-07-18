@@ -139,8 +139,8 @@ public class ToolManager {
         return tierScore + enchantScore + durabilityScore;
     }
 
-    private int getEnchantmentLevel(ItemStack stack, RegistryEntry.Reference<net.minecraft.enchantment.Enchantment> enchantment) {
-        return net.minecraft.enchantment.EnchantmentHelper.getLevel(enchantment, stack);
+    private int getEnchantmentLevel(ItemStack stack, net.minecraft.registry.RegistryKey<net.minecraft.enchantment.Enchantment> enchantment) {
+        return stack.getEnchantments().getLevel(enchantment);
     }
 
     /**

@@ -45,14 +45,14 @@ public class SessionStats {
 
     public static SessionStats fromNbt(NbtCompound tag) {
         SessionStats s = new SessionStats();
-        s.blocksMined = tag.getLong("blocksMined").orElse(0L);
-        s.oresMined = tag.getLong("oresMined").orElse(0L);
-        s.ticksSpentMining = tag.getLong("ticksSpentMining").orElse(0L);
-        s.tripsCompleted = tag.getLong("tripsCompleted").orElse(0L);
-        s.pickaxesConsumed = tag.getLong("pickaxesConsumed").orElse(0L);
-        s.distanceTraveledBlocks = tag.getDouble("distanceTraveledBlocks").orElse(0.0);
-        s.safetyEventsTriggered = tag.getLong("safetyEventsTriggered").orElse(0L);
-        s.deathsPrevented = tag.getLong("deathsPrevented").orElse(0L);
+        s.blocksMined = tag.getLong("blocksMined");
+        s.oresMined = tag.getLong("oresMined");
+        s.ticksSpentMining = tag.getLong("ticksSpentMining");
+        s.tripsCompleted = tag.getLong("tripsCompleted");
+        s.pickaxesConsumed = tag.getLong("pickaxesConsumed");
+        s.distanceTraveledBlocks = tag.getDouble("distanceTraveledBlocks");
+        s.safetyEventsTriggered = tag.getLong("safetyEventsTriggered");
+        s.deathsPrevented = tag.getLong("deathsPrevented");
         return s;
     }
 }

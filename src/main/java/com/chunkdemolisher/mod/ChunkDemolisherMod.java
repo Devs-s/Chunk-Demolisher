@@ -36,7 +36,7 @@ public class ChunkDemolisherMod implements ModInitializer {
         MinerNetworking.registerCommon();
         MinerServerNetworkHandlers.register();
 
-        CommandRegistrationCallback.EVENT.register(MinerCommand::register);
+        CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> MinerCommand.register(dispatcher, registryAccess));
 
         ServerTickHandler.register();
         PlayerConnectionHandler.register();

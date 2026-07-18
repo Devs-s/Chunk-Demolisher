@@ -100,9 +100,9 @@ public class MiningAI {
 
             HazardScanner hazardScanner = new HazardScanner(job.getSafetySettings());
             HazardScanResult scan = hazardScanner.scan(world, target);
-            if (!scan.safe()) {
+            if (!scan.safe) {
                 handleHazard(job, player, world, target, scan);
-                if (scan.recommendRetreat()) {
+                if (scan.recommendRetreat) {
                     return;
                 }
                 // Not retreat-worthy: skip this single block, defer it for a later safe pass.
@@ -146,7 +146,7 @@ public class MiningAI {
                 null, job.getToolManager().getCurrentTool());
 
         world.breakBlock(target, false);
-        job.getToolManager().getCurrentTool().damage(1, world.getRandom(), null);
+        job.getToolManager().getCurrentTool().damage(1, null, null);
 
         job.getStatistics().recordBlockMined(isOre);
 
@@ -162,10 +162,10 @@ public class MiningAI {
 
     private void handleHazard(MiningJob job, ServerPlayerEntity player, ServerWorld world, BlockPos target, HazardScanResult scan) {
         job.getStatistics().recordSafetyEvent();
-        MinerLog.warn("Job {}: hazard(s) detected at {}: {}", job.getJobId(), target, scan.hazards());
+        MinerLog.warn("Job {}: hazard(s) detected at {}: {}", job.getJobId(), target, scan.hazards);
         pathfinderFor(job).onHazardDetectedNear(target);
 
-        if (scan.recommendRetreat()) {
+        if (scan.recommendRetreat) {
             job.setStatus(JobStatus.SAFETY_HOLD);
             if (job.getSafetySettings().emergencyTeleportEnabled) {
                 teleportToSafety(job, player, world);
@@ -179,7 +179,7 @@ public class MiningAI {
         job.getStatistics().recordDeathPrevented();
         MinerLog.warn("Job {}: survival retreat triggered: {}", job.getJobId(), survival.warnings());
         if (job.getSafetySettings().emergencyTeleportEnabled) {
-            player.teleport((ServerWorld) player.getWorld(),
+            player.teleport((net.minecraft.server.world.ServerWorld) player.getWorld(),
                     job.getOriginPosition().getX() + 0.5,
                     job.getOriginPosition().getY(),
                     job.getOriginPosition().getZ() + 0.5,
@@ -214,9 +214,9 @@ public class MiningAI {
                 continue;
             }
             HazardScanResult scan = hazardScanner.scan(world, pos);
-            if (scan.safe() && !world.getBlockState(pos).isAir()) {
+            if (scan.safe && !world.getBlockState(pos).isAir()) {
                 mineBlock(job, world, pos);
-            } else if (!scan.safe()) {
+            } else if (!scan.safe) {
                 stillDeferred.add(pos);
             }
         }
